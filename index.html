@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EraTW Pocket — 把幻想乡装进口袋｜東方Project 安卓原生移植</title>
+<meta name="description" content="EraTW Pocket 是基于 Kotera 引擎的 EraTW 安卓原生移植。不用模拟器，全量包装机即玩，支持第三方 MOD 与口上市场。最新发行 v0.2.490。" />
+<meta name="theme-color" content="#121712" />
+<meta property="og:title" content="EraTW Pocket — 把幻想乡装进口袋" />
+<meta property="og:description" content="東方Project 同人 · Android 原生移植。不用模拟器，全量包装机即玩。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121712'/%3E%3Ccircle cx='40' cy='24' r='14' fill='none' stroke='%23C6A15B' stroke-opacity='.7'/%3E%3Cpath d='M14 18h6v34h-6zM26 12h6v46h-6z' fill='%232F4135'/%3E%3Cpath d='M44 44h12v8H44z' fill='%23B5382A'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="masthead" id="siteHeader">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#top" aria-label="EraTW Pocket 封面">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="26" cy="14" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".8" />
+        <path d="M6 10h4v26H6zM15 6h3.5v30H15z" fill="currentColor" fill-opacity=".55" />
+      </svg>
+      <span class="brand-text">EraTW<em>·</em>Pocket</span>
+    </a>
+    <nav class="toc-nav" aria-label="目录">
+      <a href="#features"><i>一</i>目录</a>
+      <a href="#download"><i>二</i>下载</a>
+      <a href="#projects"><i>三</i>项目</a>
+      <a href="#faq"><i>四</i>问答</a>
+      <a href="#stats"><i>五</i>统计</a>
+    </nav>
+    <a class="masthead-cta" href="#download">下载</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 封面 ================= -->
+  <section class="cover" id="top" aria-label="封面">
+    <div class="cover-art" aria-hidden="true">
+      <svg viewBox="0 0 760 900" preserveAspectRatio="xMaxYMid meet" role="presentation">
+        <defs>
+          <path id="leaf" d="M0 0C7 22 7 58 0 90C-7 58 -7 22 0 0Z"/>
+        </defs>
+
+        <!-- 满月：纸色极淡，薄金细线 -->
+        <circle cx="470" cy="400" r="215" fill="#EDEBE2" fill-opacity=".07" stroke="#C6A15B" stroke-opacity=".55"/>
+
+        <!-- 玉兔：与底同色，落在月轮内才显形，不画五官 -->
+        <g fill="#121712">
+          <circle cx="400" cy="466" r="20"/>
+          <path d="M393 452C386 424 381 392 384 362C397 384 404 418 405 450Z"/>
+          <path d="M407 452C412 426 421 398 434 378C435 406 428 434 416 454Z"/>
+          <path d="M378 498C366 518 362 544 370 560C381 572 419 572 430 560C438 544 434 518 422 498Z"/>
+        </g>
+
+        <!-- 竹：竿与叶 -->
+        <g class="sway">
+          <g fill="#233227">
+            <g transform="rotate(7 700 900)">
+              <rect x="690" y="120" width="12" height="210"/>
+              <rect x="690" y="336" width="12" height="236"/>
+              <rect x="690" y="578" width="12" height="250"/>
+              <rect x="690" y="834" width="12" height="90"/>
+            </g>
+            <g transform="rotate(4 640 900)">
+              <rect x="632" y="210" width="8" height="180"/>
+              <rect x="632" y="396" width="8" height="210"/>
+              <rect x="632" y="612" width="8" height="230"/>
+              <rect x="632" y="848" width="8" height="70"/>
+            </g>
+            <use href="#leaf" transform="translate(700 176) rotate(58)"/>
+            <use href="#leaf" transform="translate(700 198) rotate(118)"/>
+            <use href="#leaf" transform="translate(700 352) rotate(50)"/>
+            <use href="#leaf" transform="translate(700 372) rotate(108)"/>
+            <use href="#leaf" transform="translate(700 594) rotate(62)"/>
+            <use href="#leaf" transform="translate(700 616) rotate(124)"/>
+            <use href="#leaf" transform="translate(636 296) rotate(52)"/>
+            <use href="#leaf" transform="translate(636 322) rotate(112)"/>
+            <use href="#leaf" transform="translate(636 520) rotate(58)"/>
+            <use href="#leaf" transform="translate(636 704) rotate(72)"/>
+          </g>
+          <g fill="#2F4135">
+            <use href="#leaf" transform="translate(690 420) rotate(76)"/>
+            <use href="#leaf" transform="translate(628 430) rotate(84)"/>
+            <use href="#leaf" transform="translate(700 760) rotate(66)"/>
+            <use href="#leaf" transform="translate(632 780) rotate(96)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="blind" aria-hidden="true"></div>
+
+    <div class="wrap cover-inner">
+      <div class="cover-right">
+        <div class="title-block">
+          <h1 class="title-vertical"><span>把幻想乡</span><span>装进口袋</span></h1>
+          <span class="seal" aria-hidden="true">幻想入</span>
+        </div>
+      </div>
+
+      <div class="cover-left">
+        <p class="folio">封面 · 壹</p>
+        <p class="kicker">東方Project 同人 · Android 原生移植</p>
+
+        <div class="blurb">
+          <span class="blurb-label">内容简介</span>
+          <p class="blurb-text">EraTW Pocket 是运行在 Android 上的原生 EraTW。基于 Kotlin 重写的纯 JVM 引擎 Kotera，不套模拟器、不依赖 PC 串流——全量包装机即玩，存档随身。</p>
+        </div>
+
+        <a class="ticket" data-download href="https://github.com/Poboking/eratw-pocket/releases/download/v0.2.490/eratw-0.2.490%2B34-full.apk">
+          <span class="t-main">
+            <span class="t-row1">
+              <span class="t-kind">下载 APK</span>
+              <span class="t-ver">v0.2.490</span>
+              <span class="t-no">No.34</span>
+            </span>
+            <span class="t-row2">eratw-0.2.490+34-full.apk · 908.5 MiB</span>
+            <span class="t-row3">Android 5.0+ · 全量包装机即玩</span>
+          </span>
+          <span class="t-stub">
+            <span class="t-stub-text">下载</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 13l6 6 6-6"/></svg>
+          </span>
+        </a>
+
+        <p class="notes">
+          <span class="sha">
+            <span class="sha-label">SHA-256</span>
+            <code class="sha-full" id="shaText">8ff75141e846b7b94c823f8a6e97f5d8d0f4b6a7a03495d370f739ec90215884</code>
+            <span class="sha-short" aria-hidden="true">8ff75141…e90215884</span>
+            <button class="copy" id="copySha" type="button" aria-label="复制 SHA-256">复制</button>
+          </span>
+          <a data-download href="https://eratw-android.asia/updates/eraTW4.981-261116-EAGLOV3-0.2.490+34-90e9cb2-full-8ff75141.apk">国内镜像 · 同一构建</a>
+          <a href="https://github.com/Poboking/eratw-pocket/releases/tag/v0.2.490" target="_blank" rel="noopener">更新日志</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="fig-note">图一 · 月下竹影与玉兔</p>
+  </section>
+
+  <!-- ================= 一 · 目录（功能） ================= -->
+  <section class="sheet" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-no" aria-hidden="true">第一章</span>
+        <div>
+          <p class="sec-kicker">目次 · CONTENTS</p>
+          <h2 id="features-title">这一册都写了什么</h2>
+        </div>
+      </header>
+
+      <div class="toc-sheet">
+        <div class="toc-aside" aria-hidden="true">
+          <span class="vert">目次</span>
+          <span class="toc-total">全六章</span>
+        </div>
+
+        <ol class="toc-list">
+          <li class="toc-row reveal">
+            <span class="toc-no">〇一</span>
+            <div class="toc-body">
+              <h3>原生引擎</h3>
+              <p>Kotera 以 Kotlin 重写 Emuera 语义层：ERB 字节码 VM、变量与角色系统、内建函数全部原生执行，画面由显示列表直出。</p>
+            </div>
+          </li>
+          <li class="toc-row reveal">
+            <span class="toc-no">〇二</span>
+            <div class="toc-body">
+              <h3>全量包，装机即玩</h3>
+              <p>内置 EraTW 4.981（画蛇添足版）完整语料与素材。首次启动自动解包，之后直接进入，不用再单独导入游戏文件。</p>
+            </div>
+          </li>
+          <li class="toc-row reveal">
+            <span class="toc-no">〇三</span>
+            <div class="toc-body">
+              <h3>MOD 与口上生态</h3>
+              <p>第三方 MOD、口上包可导入、预览、启停与排序；设置页内置口上市场，浏览、下载、一键装进游戏。</p>
+            </div>
+          </li>
+          <li class="toc-row reveal">
+            <span class="toc-no">〇四</span>
+            <div class="toc-body">
+              <h3>存档随身</h3>
+              <p>SAVEDATA / SAVEGLOBAL 在 Android 上完整可用；覆盖安装保留存档，跨设备读档有侧车兜底。</p>
+            </div>
+          </li>
+          <li class="toc-row reveal">
+            <span class="toc-no">〇五</span>
+            <div class="toc-body">
+              <h3>为触屏重新排布</h3>
+              <p>设置、市场、存档、关于页共用一套字阶、间距与形状，按钮与弹窗按拇指范围重排，长按与滑动都留了退路。</p>
+            </div>
+          </li>
+          <li class="toc-row reveal">
+            <span class="toc-no">〇六</span>
+            <div class="toc-body">
+              <h3>出错能查</h3>
+              <p>崩溃与装载警告自动上报诊断信息；错误页自带版本号，反馈问题时截图即可定位。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <article class="insert reveal">
+        <div class="insert-text">
+          <p class="insert-no">插页 · 一</p>
+          <h3>不套模拟器，也不套壳</h3>
+          <p>Kotera 把 Emuera 的语义层整体搬到 Kotlin：字节码读取、变量与角色系统、内建函数、渲染列表，一层层按反编译源码对齐。游戏资源原样保留，引擎自己跑。</p>
+          <dl class="facts">
+            <div><dt>引擎</dt><dd>Kotera</dd></div>
+            <div><dt>运行时</dt><dd>JVM · Kotlin</dd></div>
+            <div><dt>起点</dt><dd>0.2.47</dd></div>
+          </dl>
+        </div>
+        <figure class="insert-fig">
+          <svg viewBox="0 0 320 280" role="img" aria-label="竹节图：三段竹节由细线贯穿">
+            <g fill="none" stroke="#1E2A20" stroke-opacity=".55" stroke-width="1.2">
+              <path d="M96 20v240M132 38v214M168 26v238"/>
+              <path d="M88 76h88M86 138h96M88 200h88" stroke-opacity=".4"/>
+              <path d="M96 76c-18-14-34-18-46-16M132 138c20-16 38-20 52-18M168 200c-16-12-30-16-42-14" stroke-opacity=".3"/>
+            </g>
+            <g fill="#1E2A20" fill-opacity=".5">
+              <path d="M0 0C9 12 12 30 7 48C1 32 -4 14 0 0Z" transform="translate(38 54) rotate(-28)"/>
+              <path d="M0 0C8 10 11 26 6 42C1 28 -3 12 0 0Z" transform="translate(196 114) rotate(26)"/>
+              <path d="M0 0C7 9 10 24 5 38C0 26 -3 12 0 0Z" transform="translate(116 178) rotate(-34)"/>
+              <path d="M0 0C7 10 10 24 5 38C0 26 -3 12 0 0Z" transform="translate(204 178) rotate(40)"/>
+            </g>
+            <g stroke="#B5382A" stroke-opacity=".75" stroke-width="1">
+              <path d="M247 116h34M264 99v34"/>
+            </g>
+          </svg>
+          <figcaption>图二 · 竹节三层，节节贯通</figcaption>
+        </figure>
+      </article>
+
+      <article class="insert insert-flip reveal">
+        <div class="insert-text">
+          <p class="insert-no">插页 · 二</p>
+          <h3>一张包，装下整部 EraTW</h3>
+          <p>4.981 的完整语料、素材与音声都在包里。约 908.5 MiB，装完第一次启动解包，之后每次直接进游戏；换机时把档带走即可。</p>
+          <dl class="facts">
+            <div><dt>包体</dt><dd>908.5 MiB</dd></div>
+            <div><dt>语料</dt><dd>4.981 画蛇添足版</dd></div>
+            <div><dt>安装</dt><dd>API 21 起</dd></div>
+          </dl>
+        </div>
+        <figure class="insert-fig">
+          <svg viewBox="0 0 320 280" role="img" aria-label="药壶与月光：细线勾勒的药壶，壶口有热气">
+            <g fill="none" stroke="#1E2A20" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M74 266h172"/>
+              <path d="M132 182c-10 18-14 40-10 60 4 18 18 26 54 26s50-8 54-26c4-20 0-42-10-60"/>
+              <path d="M138 180h76"/>
+              <path d="M144 180l6-16h52l6 16"/>
+              <path d="M168 152h10v12h-10z"/>
+              <path d="M132 192c-18-4-30-14-34-28 16-2 30 6 36 18"/>
+              <path d="M240 196c14-2 22-10 22-22 0-10-8-16-18-16"/>
+              <path d="M140 232h72" stroke-opacity=".35"/>
+            </g>
+            <g fill="none" stroke="#1E2A20" stroke-opacity=".3" stroke-width="1" stroke-linecap="round">
+              <path d="M170 138c-6-12-2-22 6-30M184 132c-4-10 0-18 7-24"/>
+              <circle cx="252" cy="66" r="30"/>
+            </g>
+            <g fill="#C6A15B" fill-opacity=".55">
+              <rect x="146" y="240" width="20" height="3"/>
+              <rect x="176" y="240" width="28" height="3"/>
+            </g>
+          </svg>
+          <figcaption>图三 · 药壶与月，一包俱全</figcaption>
+        </figure>
+      </article>
+
+      <blockquote class="inscription reveal">
+        <p class="inscription-text">「想在手机上原生地玩 EraTW，<br />而不是套一层模拟器。」</p>
+        <p class="inscription-src">—— Kotera 项目手记</p>
+        <p class="inscription-body">这是 Kotera 与 EraTW Pocket 的起点：引擎负责语义，壳层负责触屏，游戏资源原样保留。从 0.2.47 起，MOD、口上市场与整套触屏界面逐项落地。</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================= 二 · 下载 ================= -->
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-no" aria-hidden="true">第二章</span>
+        <div>
+          <p class="sec-kicker">頒布 · RELEASE</p>
+          <h2 id="download-title">取一册，带走</h2>
+        </div>
+      </header>
+
+      <div class="dl-book reveal">
+        <p class="dl-band">
+          <span>頒布 · v0.2.490</span>
+          <span>908.5 MiB · versionCode 34</span>
+        </p>
+
+        <div class="dl-main">
+          <h3>EraTW Pocket <span>v0.2.490</span></h3>
+          <p class="dl-sub">安卓原生移植 · 全量包 · 直接覆盖安装</p>
+
+          <p class="dl-file">
+            <span class="dl-name">eratw-0.2.490+34-full.apk</span>
+            <span class="dl-size">908.5 MiB</span>
+          </p>
+
+          <div class="sha-row">
+            <span class="sha-label">SHA-256</span>
+            <code class="sha-full" id="shaTextDl">8ff75141e846b7b94c823f8a6e97f5d8d0f4b6a7a03495d370f739ec90215884</code>
+            <span class="sha-short" aria-hidden="true">8ff75141…e90215884</span>
+            <button class="copy" id="copyShaDl" type="button" aria-label="复制 SHA-256">复制</button>
+          </div>
+
+          <div class="dl-actions">
+            <a class="btn-solid" data-download href="https://github.com/Poboking/eratw-pocket/releases/download/v0.2.490/eratw-0.2.490%2B34-full.apk">
+              从 GitHub 下载
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn-line" data-download href="https://eratw-android.asia/updates/eraTW4.981-261116-EAGLOV3-0.2.490+34-90e9cb2-full-8ff75141.apk">国内镜像</a>
+            <a class="quiet-link" href="https://github.com/Poboking/eratw-pocket/releases/tag/v0.2.490" target="_blank" rel="noopener">查看更新日志<span aria-hidden="true"> ↗</span></a>
+          </div>
+          <p class="dl-hint">镜像与 GitHub 为同一构建；版本以 GitHub releases 为准。</p>
+        </div>
+
+        <aside class="dl-side">
+          <span class="stub-seal" aria-hidden="true">配布</span>
+          <h4>凡例</h4>
+          <ol>
+            <li><b>系统要求</b><span>Android 5.0（API 21）及以上，目标 API 36。</span></li>
+            <li><b>覆盖安装</b><span>与 0.2.x 签名一致，可直接覆盖。请勿卸载——卸载会清空存档与已解包资源。</span></li>
+            <li><b>空间</b><span>包体约 908.5 MiB，首次启动需解包完整资源，请预留充足存储。</span></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 三 · 项目 ================= -->
+  <section class="sheet" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-no" aria-hidden="true">第三章</span>
+        <div>
+          <p class="sec-kicker">蔵書票 · PROJECTS</p>
+          <h2 id="projects-title">引擎与壳层，都在明处</h2>
+        </div>
+      </header>
+
+      <div class="plates">
+        <a class="plate reveal" href="https://github.com/Poboking/eratw-pocket" target="_blank" rel="noopener">
+          <span class="plate-no">蔵書票 · 一</span>
+          <h3>eratw-pocket</h3>
+          <p>EraTW 安卓移植版：基于 Kotera 的 Android 壳层与发行工程。游戏内行为、MOD 系统、口上市场与更新链都在这里落地。</p>
+          <dl class="plate-meta">
+            <div><dt>语言</dt><dd>Kotlin</dd></div>
+            <div><dt>平台</dt><dd>Android</dd></div>
+            <div><dt>版本</dt><dd>v0.2.490</dd></div>
+          </dl>
+          <span class="plate-link">GitHub 仓库<span aria-hidden="true"> ↗</span></span>
+        </a>
+
+        <a class="plate reveal" href="https://github.com/Poboking/Kotera" target="_blank" rel="noopener">
+          <span class="plate-no">蔵書票 · 二</span>
+          <h3>Kotera</h3>
+          <p>Kotlin 重写的纯 JVM Emuera 引擎：ERB 字节码 VM、渲染与 erbcc 编译器。语义结论逐一对照反编译源码，可独立构建与测试。</p>
+          <dl class="plate-meta">
+            <div><dt>语言</dt><dd>Kotlin</dd></div>
+            <div><dt>运行时</dt><dd>JVM</dd></div>
+            <div><dt>许可</dt><dd>MIT</dd></div>
+          </dl>
+          <span class="plate-link">GitHub 仓库<span aria-hidden="true"> ↗</span></span>
+        </a>
+      </div>
+
+      <p class="plates-foot">
+        <a href="https://github.com/Poboking/eratw-pocket/releases" target="_blank" rel="noopener">全部发行版 ↗</a>
+        <span>代码与发行包公开，问题走 Issues。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 四 · 问答（版权页） ================= -->
+  <section class="sheet faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-no" aria-hidden="true">第四章</span>
+        <div>
+          <p class="sec-kicker">奥付 · COLOPHON</p>
+          <h2 id="faq-title">出发前，先看这几条</h2>
+        </div>
+      </header>
+
+      <div class="qa reveal">
+        <details>
+          <summary>需要先装模拟器或 PC 版吗？</summary>
+          <p>不需要。全量包已内置游戏资源，安装后直接启动；引擎与壳层都是原生实现，不依赖 PC 串流。</p>
+        </details>
+        <details>
+          <summary>更新会不会丢存档？</summary>
+          <p>不会。保持签名一致直接覆盖安装即可。请不要卸载旧版再装——卸载会删除存档与已解包资源。</p>
+        </details>
+        <details>
+          <summary>为什么安装包这么大？</summary>
+          <p>全量包内含 EraTW 4.981 的完整语料与素材，约 908.5 MiB。这样无需再单独导入游戏文件，装完即玩。</p>
+        </details>
+        <details>
+          <summary>支持哪些机型？</summary>
+          <p>Android 5.0（API 21）及以上。低端设备同样可以运行，实际流畅度取决于设备性能与画面设置。</p>
+        </details>
+        <details>
+          <summary>第三方口上 / MOD 怎么装？</summary>
+          <p>在设置页的「Mod 管理」或「口上市场」导入：选包 → 预览 → 信任确认 → 装载。装载失败会直接显示原因，不会静默跳过。</p>
+        </details>
+        <details>
+          <summary>闪退或报错怎么办？</summary>
+          <p>应用会自动回传崩溃诊断信息；也可以到 GitHub Issues 反馈。错误页自带版本号，附上截图能更快定位问题。</p>
+        </details>
+      </div>
+
+      <div class="imprint reveal">
+        <dl>
+          <div><dt>編集</dt><dd>EraTW Pocket 项目组（玩家自发，非官方）</dd></div>
+          <div><dt>底本</dt><dd>EraTW 4.981 画蛇添足版</dd></div>
+          <div><dt>引擎</dt><dd>Kotera · Kotlin / JVM</dd></div>
+          <div><dt>発行</dt><dd>随版本更新，不设固定刊期</dd></div>
+        </dl>
+        <p class="imprint-note">本站为玩家自发的非官方介绍页，与上海アリス幻樂団、EraTW 原作者及画蛇添足版作者无隶属关系。東方Project 及相关角色归上海アリス幻樂団所有；EraTW 相关权利归其原作者所有。请在遵守原作使用规约的前提下体验。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 五 · 统计（附録） ================= -->
+  <section class="stats" id="stats" aria-labelledby="stats-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-no" aria-hidden="true">第五章</span>
+        <div>
+          <p class="sec-kicker">附録 · APPENDIX</p>
+          <h2 id="stats-title">幻想乡的足迹</h2>
+        </div>
+      </header>
+      <p class="stats-note">匿名聚合，不记录设备信息；每 30 分钟聚合一次。</p>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <article class="kpi is-loading" data-kpi="views">
+          <span class="kpi-label">页面浏览</span>
+          <b class="kpi-value" data-value>—</b>
+          <span class="kpi-sub" data-sub>独立访客（去重）</span>
+        </article>
+        <article class="kpi is-loading" data-kpi="downloads">
+          <span class="kpi-label">下载点击</span>
+          <b class="kpi-value" data-value>—</b>
+          <span class="kpi-sub" data-sub>独立下载人数（去重）</span>
+        </article>
+        <article class="kpi is-loading" data-kpi="players">
+          <span class="kpi-label">当前玩家</span>
+          <b class="kpi-value" data-value>—</b>
+          <span class="kpi-sub" data-sub>累计匿名登记</span>
+        </article>
+        <article class="kpi is-loading" data-kpi="newPlayers">
+          <span class="kpi-label">今日新增玩家</span>
+          <b class="kpi-value" data-value>—</b>
+          <span class="kpi-sub" data-sub>按 UTC 日</span>
+        </article>
+        <article class="kpi is-loading" data-kpi="active">
+          <span class="kpi-label">今日日活</span>
+          <b class="kpi-value" data-value>—</b>
+          <span class="kpi-sub" data-sub>其中新增日活 —</span>
+        </article>
+        <article class="kpi is-loading" data-kpi="peak">
+          <span class="kpi-label">历史最高日活</span>
+          <b class="kpi-value" data-value>—</b>
+          <span class="kpi-sub" data-sub>峰值日期 —</span>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card reveal">
+          <div class="chart-head">
+            <div>
+              <h3>站点流量</h3>
+              <p>近 14 天 · 按浏览器去重</p>
+            </div>
+            <div class="chart-legend">
+              <span class="lg lg-view">浏览</span>
+              <span class="lg lg-download">下载</span>
+            </div>
+          </div>
+          <div class="chart-body" id="chartSite" role="img" aria-label="近 14 天站点浏览与下载的去重柱状图"></div>
+        </article>
+
+        <article class="chart-card reveal">
+          <div class="chart-head">
+            <div>
+              <h3>玩家活跃</h3>
+              <p>近 14 天 · 按 UTC 日</p>
+            </div>
+            <div class="chart-legend">
+              <span class="lg lg-dau">日活</span>
+              <span class="lg lg-new">新增玩家</span>
+              <span class="lg lg-newactive">新增日活</span>
+            </div>
+          </div>
+          <div class="chart-body" id="chartPlayers" role="img" aria-label="近 14 天玩家日活、新增玩家与新增日活曲线"></div>
+        </article>
+      </div>
+
+      <div class="stats-foot">
+        <p id="statsFoot">数据来自 App 匿名心跳与本站匿名计数 · 按 UTC 日聚合 · <span id="statsUpdated">等待加载</span></p>
+        <button class="stats-retry" id="statsRetry" type="button" hidden>重新获取</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="26" cy="14" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".8" />
+          <path d="M6 10h4v26H6zM15 6h3.5v30H15z" fill="currentColor" fill-opacity=".55" />
+        </svg>
+        <span class="brand-text">EraTW<em>·</em>Pocket</span>
+      </a>
+      <p class="footer-motto">把幻想乡装进口袋。</p>
+      <p class="footer-edition">第一版 · 2026 年 12 月</p>
+    </div>
+
+    <nav class="footer-links" aria-label="页脚导航">
+      <div>
+        <h4>项目</h4>
+        <a href="https://github.com/Poboking/eratw-pocket" target="_blank" rel="noopener">eratw-pocket</a>
+        <a href="https://github.com/Poboking/Kotera" target="_blank" rel="noopener">Kotera</a>
+        <a href="https://github.com/Poboking/eratw-pocket/releases" target="_blank" rel="noopener">全部发行版</a>
+      </div>
+      <div>
+        <h4>本册</h4>
+        <a href="#features">目录</a>
+        <a href="#download">下载</a>
+        <a href="#faq">问答</a>
+        <a href="#stats">统计</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p class="disclaimer">
+      本站为玩家自发的非官方介绍页，与上海アリス幻樂団、EraTW 原作者及画蛇添足版作者无隶属关系。
+      東方Project 及相关角色归上海アリス幻樂団所有；EraTW 相关权利归其原作者所有。
+    </p>
+    <p class="copyright">© <span id="year">2026</span> EraTW Pocket · 非官方同人项目</p>
+  </div>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
