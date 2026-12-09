@@ -2,9 +2,11 @@
 
 [线上页面](https://37ng17fp2m9rvc3zot7.traesite.cn) ｜ [eratw-pocket](https://github.com/Poboking/eratw-pocket) ｜ [Kotera](https://github.com/Poboking/Kotera)
 
-EraTW Pocket 是运行在 Android 上的原生 EraTW：基于 Kotlin 重写的纯 JVM 引擎 Kotera，不套模拟器、不依赖 PC 串流，全量包装机即玩。
+EraTW 是一个以《东方 Project》为背景的文字类同人游戏系列。本仓库是它的 Android 移植版 EraTW Pocket 的介绍与下载页：完整游戏内容随安装包提供，无需模拟器，也不用连接电脑，安装后即可开始，存档留在手机里。
 
-本仓库是它的介绍与下载页。纯静态 HTML / CSS / JavaScript，无构建步骤，无外部 CDN、外部字体与热链图片；排版按同人志装帧处理（封面、目录、頒布页、藏书票、版权页、附録），配色取自「永远亭 · 月竹」。
+本仓库是纯静态 HTML / CSS / JavaScript，无构建步骤，无外部 CDN、外部字体与热链图片；排版按同人志装帧处理（封面、目录、頒布页、藏书票、版权页、附録），配色取自「永远亭 · 月竹」。
+
+![EraTW Pocket 首页](assets/screenshot.png)
 
 ## 页面包含
 
@@ -22,6 +24,8 @@ EraTW Pocket 是运行在 Android 上的原生 EraTW：基于 Kotlin 重写的�
 ├── index.html            页面结构
 ├── styles.css            全部样式（含自托管字体声明）
 ├── app.js                统计拉取、图表绘制、复制与显现
+├── assets/
+│   └── screenshot.png    首页预览图
 ├── fonts/
 │   ├── shs-regular.subset.woff2
 │   ├── shs-semibold.subset.woff2
