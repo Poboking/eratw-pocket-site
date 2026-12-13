@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>EraTW Pocket — 把幻想乡装进口袋｜東方Project 安卓原生移植</title>
-<meta name="description" content="EraTW Pocket 是基于 Kotera 引擎的 EraTW 安卓原生移植。不用模拟器，全量包装机即玩，支持第三方 MOD 与口上市场。最新发行 v0.2.490。" />
+<title>EraTW Pocket｜把幻想乡装进口袋 · 東方Project 同人游戏 Android 原生移植</title>
+<meta name="description" content="以《东方 Project》为背景的文字类同人游戏 EraTW，现在可以在 Android 手机上原生运行。完整游戏内容已包含在安装包中，无需模拟器或 PC 串流；支持第三方 MOD 与角色口上包。当前版本 v0.2.490。" />
 <meta name="theme-color" content="#121712" />
-<meta property="og:title" content="EraTW Pocket — 把幻想乡装进口袋" />
-<meta property="og:description" content="東方Project 同人 · Android 原生移植。不用模拟器，全量包装机即玩。" />
+<meta property="og:title" content="EraTW Pocket｜把幻想乡装进口袋" />
+<meta property="og:description" content="東方Project 同人游戏 EraTW 的 Android 原生移植。完整内容随包提供，安装后即可开始游玩。" />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121712'/%3E%3Ccircle cx='40' cy='24' r='14' fill='none' stroke='%23C6A15B' stroke-opacity='.7'/%3E%3Cpath d='M14 18h6v34h-6zM26 12h6v46h-6z' fill='%232F4135'/%3E%3Cpath d='M44 44h12v8H44z' fill='%23B5382A'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./styles.css" />
@@ -109,7 +109,7 @@
 
         <div class="blurb">
           <span class="blurb-label">内容简介</span>
-          <p class="blurb-text">EraTW Pocket 是运行在 Android 上的原生 EraTW。基于 Kotlin 重写的纯 JVM 引擎 Kotera，不套模拟器、不依赖 PC 串流——全量包装机即玩，存档随身。</p>
+          <p class="blurb-text">《东方 Project》是以幻想乡和众多角色为舞台的弹幕射击与同人创作企划；EraTW 则是以它为背景的文字类同人游戏系列。EraTW Pocket 让它能在 Android 手机上原生运行：无需模拟器，也不用连接电脑。完整游戏内容已打包在 APK 中，安装后即可开始，存档也能留在手机里。</p>
         </div>
 
         <a class="ticket" data-download href="https://github.com/Poboking/eratw-pocket/releases/download/v0.2.490/eratw-0.2.490%2B34-full.apk">
@@ -120,7 +120,7 @@
               <span class="t-no">No.34</span>
             </span>
             <span class="t-row2">eratw-0.2.490+34-full.apk · 908.5 MiB</span>
-            <span class="t-row3">Android 5.0+ · 全量包装机即玩</span>
+            <span class="t-row3">Android 5.0+ · 安装后即可游玩</span>
           </span>
           <span class="t-stub">
             <span class="t-stub-text">下载</span>
@@ -128,13 +128,9 @@
           </span>
         </a>
 
+        <p class="download-note" id="download-note">仅供学习交流，请于下载后 24 小时内删除，<span class="keep">禁止用于商业用途，一切后果由用户自行承担。</span></p>
+
         <p class="notes">
-          <span class="sha">
-            <span class="sha-label">SHA-256</span>
-            <code class="sha-full" id="shaText">8ff75141e846b7b94c823f8a6e97f5d8d0f4b6a7a03495d370f739ec90215884</code>
-            <span class="sha-short" aria-hidden="true">8ff75141…e90215884</span>
-            <button class="copy" id="copySha" type="button" aria-label="复制 SHA-256">复制</button>
-          </span>
           <a data-download href="https://eratw-android.asia/updates/eraTW4.981-261116-EAGLOV3-0.2.490+34-90e9cb2-full-8ff75141.apk">国内镜像 · 同一构建</a>
           <a href="https://github.com/Poboking/eratw-pocket/releases/tag/v0.2.490" target="_blank" rel="noopener">更新日志</a>
         </p>
@@ -165,43 +161,43 @@
           <li class="toc-row reveal">
             <span class="toc-no">〇一</span>
             <div class="toc-body">
-              <h3>原生引擎</h3>
-              <p>Kotera 以 Kotlin 重写 Emuera 语义层：ERB 字节码 VM、变量与角色系统、内建函数全部原生执行，画面由显示列表直出。</p>
+              <h3>手机原生运行</h3>
+              <p>Kotera 在 Android 手机上运行 EraTW，不需要模拟器。游戏原有的脚本与资源由引擎在本机处理，画面也直接显示在手机上。</p>
             </div>
           </li>
           <li class="toc-row reveal">
             <span class="toc-no">〇二</span>
             <div class="toc-body">
-              <h3>全量包，装机即玩</h3>
-              <p>内置 EraTW 4.981（画蛇添足版）完整语料与素材。首次启动自动解包，之后直接进入，不用再单独导入游戏文件。</p>
+              <h3>完整内容，安装即玩</h3>
+              <p>安装包内含 EraTW 4.981（画蛇添足版）的完整文本、素材与音声。首次启动会自动解包，之后打开应用即可进入游戏，无需另行导入游戏文件。</p>
             </div>
           </li>
           <li class="toc-row reveal">
             <span class="toc-no">〇三</span>
             <div class="toc-body">
-              <h3>MOD 与口上生态</h3>
-              <p>第三方 MOD、口上包可导入、预览、启停与排序；设置页内置口上市场，浏览、下载、一键装进游戏。</p>
+              <h3>MOD 与口上</h3>
+              <p>玩家制作的 MOD（扩展内容）和口上包（角色台词文本）都可以导入、预览、启用与调整顺序。设置页还内置口上市场，可以浏览、下载，再将喜欢的内容装进游戏。</p>
             </div>
           </li>
           <li class="toc-row reveal">
             <span class="toc-no">〇四</span>
             <div class="toc-body">
               <h3>存档随身</h3>
-              <p>SAVEDATA / SAVEGLOBAL 在 Android 上完整可用；覆盖安装保留存档，跨设备读档有侧车兜底。</p>
+              <p>SAVEDATA / SAVEGLOBAL 在 Android 版中均可正常使用。保持签名一致即可覆盖安装并保留存档；更换设备时，也有侧车文件作为读档备用。</p>
             </div>
           </li>
           <li class="toc-row reveal">
             <span class="toc-no">〇五</span>
             <div class="toc-body">
               <h3>为触屏重新排布</h3>
-              <p>设置、市场、存档、关于页共用一套字阶、间距与形状，按钮与弹窗按拇指范围重排，长按与滑动都留了退路。</p>
+              <p>设置、市场、存档与关于页面采用统一的界面样式。按钮和弹窗按触屏操作重新安排，也兼顾长按与滑动，让手机上的日常操作更顺手。</p>
             </div>
           </li>
           <li class="toc-row reveal">
             <span class="toc-no">〇六</span>
             <div class="toc-body">
               <h3>出错能查</h3>
-              <p>崩溃与装载警告自动上报诊断信息；错误页自带版本号，反馈问题时截图即可定位。</p>
+              <p>遇到崩溃或装载警告时，应用会自动上报诊断信息；错误页面也会显示版本号。反馈问题时附上截图，能帮助更快定位。</p>
             </div>
           </li>
         </ol>
@@ -210,8 +206,8 @@
       <article class="insert reveal">
         <div class="insert-text">
           <p class="insert-no">插页 · 一</p>
-          <h3>不套模拟器，也不套壳</h3>
-          <p>Kotera 把 Emuera 的语义层整体搬到 Kotlin：字节码读取、变量与角色系统、内建函数、渲染列表，一层层按反编译源码对齐。游戏资源原样保留，引擎自己跑。</p>
+          <h3>不靠模拟器，游戏由本机运行</h3>
+          <p>EraTW 原本通过 Emuera 引擎与 ERB 脚本运行。Kotera 用 Kotlin 实现了相应的运行环境，让游戏可以直接在 Android 手机上运行；不必再套模拟器，原有游戏资源也无需改动。</p>
           <dl class="facts">
             <div><dt>引擎</dt><dd>Kotera</dd></div>
             <div><dt>运行时</dt><dd>JVM · Kotlin</dd></div>
@@ -235,15 +231,15 @@
               <path d="M247 116h34M264 99v34"/>
             </g>
           </svg>
-          <figcaption>图二 · 竹节三层，节节贯通</figcaption>
+          <figcaption>图二 · 竹节相连，层层贯通</figcaption>
         </figure>
       </article>
 
       <article class="insert insert-flip reveal">
         <div class="insert-text">
           <p class="insert-no">插页 · 二</p>
-          <h3>一张包，装下整部 EraTW</h3>
-          <p>4.981 的完整语料、素材与音声都在包里。约 908.5 MiB，装完第一次启动解包，之后每次直接进游戏；换机时把档带走即可。</p>
+          <h3>完整游戏内容，安装包内已经备齐</h3>
+          <p>安装包内含 EraTW 4.981（画蛇添足版）的完整文本、素材与音声，大小约 908.5 MiB。首次启动时应用会自动解包；之后打开即可进入游戏，不必另找游戏文件。更换设备时，记得一并带上存档。</p>
           <dl class="facts">
             <div><dt>包体</dt><dd>908.5 MiB</dd></div>
             <div><dt>语料</dt><dd>4.981 画蛇添足版</dd></div>
@@ -278,7 +274,7 @@
       <blockquote class="inscription reveal">
         <p class="inscription-text">「想在手机上原生地玩 EraTW，<br />而不是套一层模拟器。」</p>
         <p class="inscription-src">—— Kotera 项目手记</p>
-        <p class="inscription-body">这是 Kotera 与 EraTW Pocket 的起点：引擎负责语义，壳层负责触屏，游戏资源原样保留。从 0.2.47 起，MOD、口上市场与整套触屏界面逐项落地。</p>
+        <p class="inscription-body">Kotera 与 EraTW Pocket 就从这里开始：引擎负责运行游戏，Pocket 负责把操作界面带到触屏上，原有游戏资源则保持不变。从 0.2.47 起，MOD、口上市场与整套触屏界面陆续落地。</p>
       </blockquote>
     </div>
   </section>
@@ -290,7 +286,7 @@
         <span class="sec-no" aria-hidden="true">第二章</span>
         <div>
           <p class="sec-kicker">頒布 · RELEASE</p>
-          <h2 id="download-title">取一册，带走</h2>
+          <h2 id="download-title">取一份，带上路</h2>
         </div>
       </header>
 
@@ -302,7 +298,7 @@
 
         <div class="dl-main">
           <h3>EraTW Pocket <span>v0.2.490</span></h3>
-          <p class="dl-sub">安卓原生移植 · 全量包 · 直接覆盖安装</p>
+          <p class="dl-sub">Android 原生移植 · 全量包 · 可直接覆盖安装</p>
 
           <p class="dl-file">
             <span class="dl-name">eratw-0.2.490+34-full.apk</span>
@@ -324,7 +320,7 @@
             <a class="btn-line" data-download href="https://eratw-android.asia/updates/eraTW4.981-261116-EAGLOV3-0.2.490+34-90e9cb2-full-8ff75141.apk">国内镜像</a>
             <a class="quiet-link" href="https://github.com/Poboking/eratw-pocket/releases/tag/v0.2.490" target="_blank" rel="noopener">查看更新日志<span aria-hidden="true"> ↗</span></a>
           </div>
-          <p class="dl-hint">镜像与 GitHub 为同一构建；版本以 GitHub releases 为准。</p>
+          <p class="dl-hint">国内镜像与 GitHub 下载的是同一构建；版本信息请以 GitHub Releases 页面为准。</p>
         </div>
 
         <aside class="dl-side">
@@ -332,8 +328,8 @@
           <h4>凡例</h4>
           <ol>
             <li><b>系统要求</b><span>Android 5.0（API 21）及以上，目标 API 36。</span></li>
-            <li><b>覆盖安装</b><span>与 0.2.x 签名一致，可直接覆盖。请勿卸载——卸载会清空存档与已解包资源。</span></li>
-            <li><b>空间</b><span>包体约 908.5 MiB，首次启动需解包完整资源，请预留充足存储。</span></li>
+            <li><b>覆盖安装</b><span>与 0.2.x 使用相同签名，可直接覆盖安装。请勿先卸载旧版：卸载会清除存档与已解包的游戏资源。</span></li>
+            <li><b>空间</b><span>安装包约 908.5 MiB；首次启动还需解包完整游戏资源，请提前预留充足的存储空间。</span></li>
           </ol>
         </aside>
       </div>
@@ -347,7 +343,7 @@
         <span class="sec-no" aria-hidden="true">第三章</span>
         <div>
           <p class="sec-kicker">蔵書票 · PROJECTS</p>
-          <h2 id="projects-title">引擎与壳层，都在明处</h2>
+          <h2 id="projects-title">引擎与应用，各有分工</h2>
         </div>
       </header>
 
@@ -355,7 +351,7 @@
         <a class="plate reveal" href="https://github.com/Poboking/eratw-pocket" target="_blank" rel="noopener">
           <span class="plate-no">蔵書票 · 一</span>
           <h3>eratw-pocket</h3>
-          <p>EraTW 安卓移植版：基于 Kotera 的 Android 壳层与发行工程。游戏内行为、MOD 系统、口上市场与更新链都在这里落地。</p>
+          <p>EraTW 的 Android 移植与发行工程。游戏内运行、MOD 管理、口上市场和应用更新等功能，都在这个仓库中维护。</p>
           <dl class="plate-meta">
             <div><dt>语言</dt><dd>Kotlin</dd></div>
             <div><dt>平台</dt><dd>Android</dd></div>
@@ -367,7 +363,7 @@
         <a class="plate reveal" href="https://github.com/Poboking/Kotera" target="_blank" rel="noopener">
           <span class="plate-no">蔵書票 · 二</span>
           <h3>Kotera</h3>
-          <p>Kotlin 重写的纯 JVM Emuera 引擎：ERB 字节码 VM、渲染与 erbcc 编译器。语义结论逐一对照反编译源码，可独立构建与测试。</p>
+          <p>以 Kotlin 编写的纯 JVM Emuera 引擎，包含 ERB 字节码虚拟机、画面渲染与 erbcc 编译器。实现过程逐项对照反编译源码核对语义，并支持独立构建与测试。</p>
           <dl class="plate-meta">
             <div><dt>语言</dt><dd>Kotlin</dd></div>
             <div><dt>运行时</dt><dd>JVM</dd></div>
@@ -379,7 +375,7 @@
 
       <p class="plates-foot">
         <a href="https://github.com/Poboking/eratw-pocket/releases" target="_blank" rel="noopener">全部发行版 ↗</a>
-        <span>代码与发行包公开，问题走 Issues。</span>
+        <span>代码与发行包均公开；遇到问题，欢迎通过 Issues 反馈。</span>
       </p>
     </div>
   </section>
@@ -398,27 +394,27 @@
       <div class="qa reveal">
         <details>
           <summary>需要先装模拟器或 PC 版吗？</summary>
-          <p>不需要。全量包已内置游戏资源，安装后直接启动；引擎与壳层都是原生实现，不依赖 PC 串流。</p>
+          <p>不需要。安装包已经包含 EraTW 4.981 的完整游戏资源，安装后即可启动。Kotera 引擎在 Android 手机上原生运行，不需要模拟器，也不依赖 PC 串流。</p>
         </details>
         <details>
           <summary>更新会不会丢存档？</summary>
-          <p>不会。保持签名一致直接覆盖安装即可。请不要卸载旧版再装——卸载会删除存档与已解包资源。</p>
+          <p>只要新旧版本签名一致，直接覆盖安装即可保留存档。不要先卸载旧版再安装：卸载会清除存档和已经解包的游戏资源。</p>
         </details>
         <details>
           <summary>为什么安装包这么大？</summary>
-          <p>全量包内含 EraTW 4.981 的完整语料与素材，约 908.5 MiB。这样无需再单独导入游戏文件，装完即玩。</p>
+          <p>这是全量包，内含 EraTW 4.981（画蛇添足版）的完整文本、素材与音声，约 908.5 MiB。安装后无需再单独导入游戏文件。</p>
         </details>
         <details>
           <summary>支持哪些机型？</summary>
-          <p>Android 5.0（API 21）及以上。低端设备同样可以运行，实际流畅度取决于设备性能与画面设置。</p>
+          <p>Android 5.0（API 21）及以上即可安装。实际流畅度取决于设备性能与画面设置，不同机型的表现可能有所差异。</p>
         </details>
         <details>
           <summary>第三方口上 / MOD 怎么装？</summary>
-          <p>在设置页的「Mod 管理」或「口上市场」导入：选包 → 预览 → 信任确认 → 装载。装载失败会直接显示原因，不会静默跳过。</p>
+          <p>在设置页的「Mod 管理」或「口上市场」中导入：选择内容包 → 预览 → 信任确认 → 装载。若装载失败，应用会显示具体原因，不会静默跳过。</p>
         </details>
         <details>
           <summary>闪退或报错怎么办？</summary>
-          <p>应用会自动回传崩溃诊断信息；也可以到 GitHub Issues 反馈。错误页自带版本号，附上截图能更快定位问题。</p>
+          <p>应用会自动回传崩溃诊断信息；也可以通过 GitHub Issues 反馈。错误页会显示当前版本号，提交问题时附上截图，会更方便排查。</p>
         </details>
       </div>
 
@@ -429,7 +425,7 @@
           <div><dt>引擎</dt><dd>Kotera · Kotlin / JVM</dd></div>
           <div><dt>発行</dt><dd>随版本更新，不设固定刊期</dd></div>
         </dl>
-        <p class="imprint-note">本站为玩家自发的非官方介绍页，与上海アリス幻樂団、EraTW 原作者及画蛇添足版作者无隶属关系。東方Project 及相关角色归上海アリス幻樂団所有；EraTW 相关权利归其原作者所有。请在遵守原作使用规约的前提下体验。</p>
+        <p class="imprint-note">本站由玩家自发制作，是非官方介绍页，与上海アリス幻樂団、EraTW 原作者及画蛇添足版作者均无隶属关系。東方Project 及相关角色的权利归上海アリス幻樂団所有；EraTW 相关权利归其原作者所有。体验本项目时，请遵守原作使用规约。</p>
       </div>
     </div>
   </section>
@@ -444,7 +440,7 @@
           <h2 id="stats-title">幻想乡的足迹</h2>
         </div>
       </header>
-      <p class="stats-note">匿名聚合，不记录设备信息；每 30 分钟聚合一次。</p>
+      <p class="stats-note">仅展示匿名汇总数据，不记录设备信息；每 30 分钟聚合一次。</p>
 
       <div class="kpi-grid" id="kpiGrid">
         <article class="kpi is-loading" data-kpi="views">
@@ -511,7 +507,7 @@
       </div>
 
       <div class="stats-foot">
-        <p id="statsFoot">数据来自 App 匿名心跳与本站匿名计数 · 按 UTC 日聚合 · <span id="statsUpdated">等待加载</span></p>
+        <p id="statsFoot">数据来自 App 匿名心跳与本站匿名计数 · 按 UTC 日聚合 · <span id="statsUpdated">正在加载</span></p>
         <button class="stats-retry" id="statsRetry" type="button" hidden>重新获取</button>
       </div>
     </div>
@@ -552,8 +548,8 @@
 
   <div class="wrap footer-bottom">
     <p class="disclaimer">
-      本站为玩家自发的非官方介绍页，与上海アリス幻樂団、EraTW 原作者及画蛇添足版作者无隶属关系。
-      東方Project 及相关角色归上海アリス幻樂団所有；EraTW 相关权利归其原作者所有。
+      本站由玩家自发制作，是非官方介绍页，与上海アリス幻樂団、EraTW 原作者及画蛇添足版作者均无隶属关系。
+      東方Project 及相关角色的权利归上海アリス幻樂団所有；EraTW 相关权利归其原作者所有。
     </p>
     <p class="copyright">© <span id="year">2026</span> EraTW Pocket · 非官方同人项目</p>
   </div>

@@ -308,6 +308,25 @@ img, svg { max-width: 100%; }
 .t-stub-text { writing-mode: vertical-rl; font-size: 17px; font-weight: 600; letter-spacing: 0.24em; }
 .t-stub svg { width: 18px; height: 18px; }
 
+.download-note {
+  max-width: 34em;
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.download-note .keep { white-space: nowrap; }
+
+/* 横屏：免责声明保持单行，不折行 */
+@media (orientation: landscape) {
+  .download-note { max-width: none; white-space: nowrap; }
+}
+@media (orientation: landscape) and (max-width: 1100px) {
+  .download-note { font-size: 11px; letter-spacing: 0.02em; }
+}
+
 .notes {
   margin: 18px 0 0;
   display: flex;
@@ -317,14 +336,7 @@ img, svg { max-width: 100%; }
   font-size: 13px;
   color: var(--dim);
 }
-.sha { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sha-label { font-size: 12px; letter-spacing: 0.2em; color: var(--dim); }
-.sha code {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--paper);
-  overflow-wrap: anywhere;
-}
 .sha-short { display: none; font-family: var(--mono); font-size: 12px; color: var(--paper); }
 .notes a { color: var(--paper); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .notes a:hover { text-decoration-color: var(--gold); }

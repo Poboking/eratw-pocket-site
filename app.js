@@ -50,7 +50,6 @@
       }, 1800);
     });
   };
-  bindCopy('copySha', 'shaText');
   bindCopy('copyShaDl', 'shaTextDl');
 
   const year = document.getElementById('year');
@@ -363,7 +362,7 @@
       if (value) value.textContent = '—';
       if (sub) sub.textContent = '统计暂时不可用';
     });
-    const message = '<div class="chart-empty">统计暂时不可用<br>稍后再试，页面其他内容不受影响</div>';
+    const message = '<div class="chart-empty">统计暂时不可用<br>请稍后重试，页面其他内容不受影响</div>';
     const siteBox = document.getElementById('chartSite');
     const playerBox = document.getElementById('chartPlayers');
     if (siteBox) siteBox.innerHTML = message;
@@ -396,7 +395,7 @@
     } catch (_) {
       if (stale) {
         renderStats(stale.data);
-        setFoot(`更新失败 · 显示 ${formatTime(stale.data.generated_at)} 的读数`);
+        setFoot(`更新失败 · 暂显示 ${formatTime(stale.data.generated_at)} 的数据`);
         setRetry(true);
       } else {
         renderStatsError();
