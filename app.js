@@ -64,18 +64,24 @@
   const VIEW_DAY_KEY = 'etw_view_day';
   const DL_SENT_KEY = 'etw_dl_sent';
 
+  // localStorage 不可用（无痕模式 / 存储被禁）时用页面级内存表兜底：否则 storageGet 恒为 null，
+  // visitorId 每次调用都会重新随机生成，按日浏览去重与终身下载去重也会被一起击穿。
+  const memStore = new Map();
   const storageGet = (key) => {
     try {
-      return window.localStorage.getItem(key);
+      const value = window.localStorage.getItem(key);
+      if (value !== null) return value;
     } catch (_) {
-      return null;
+      // 落到内存兜底。
     }
+    return memStore.has(key) ? memStore.get(key) : null;
   };
   const storageSet = (key, value) => {
+    memStore.set(key, String(value));
     try {
       window.localStorage.setItem(key, value);
     } catch (_) {
-      // 无痕模式 / 存储被禁：仍按本次会话工作，不阻塞页面。
+      // 无痕模式 / 存储被禁：内存兜底已写入，本次页面会话继续生效。
     }
   };
   const utcDay = () => new Date().toISOString().slice(0, 10);
