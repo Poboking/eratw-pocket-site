@@ -335,9 +335,12 @@
     const yesterday = days[days.length - 2] || {};
     const since = site.since ? shortDay(site.since) : '';
     const prefix = players.truncated ? '≥' : '';
+    const sitePrefix = site.truncated ? '≥' : '';
 
-    setKpi('views', site.visitors, `独立访客 · 今日 ${fmt(site.today_views)}`);
-    setKpi('downloads', site.downloaders, `独立下载 · 今日 ${fmt(site.today_downloads)}`);
+    // worker /site/stats 的 site.truncated = visitors.truncated || downloaders.truncated；
+    // 翻页上限截断时独立访客/下载数是下界，同样要加 ≥ 前缀。
+    setKpi('views', site.visitors, `独立访客 · 今日 ${fmt(site.today_views)}`, sitePrefix);
+    setKpi('downloads', site.downloaders, `独立下载 · 今日 ${fmt(site.today_downloads)}`, sitePrefix);
     setKpi('players', players.total, `累计匿名登记${since ? ` · 自 ${since} 起` : ''}`, prefix);
     setKpi('newPlayers', players.today_new, `昨日新增 ${fmt(yesterday.new_players || 0)}`);
     setKpi(
